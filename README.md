@@ -18,6 +18,9 @@ organizar solicitações de suporte, atribuir a técnicos e acompanhar o status.
 ## Tecnologias
 - Python
 - PostgreSQL
+- Django
 
 ## Como rodar
 Em breve.
+
+## Esse projeto está tendo assistência de IA para ser desenvolvido 
