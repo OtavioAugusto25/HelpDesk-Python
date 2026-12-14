@@ -33,7 +33,8 @@ def escolher_opção():
         else:
             opcao_invalida()
     except Exception as e:
-        print(f"Erro encontrado {e}")
+        print(f"Erro encontrado: {e}")
+        voltar_ao_menu()
 
 
 def abrir_chamado():
@@ -51,7 +52,7 @@ def abrir_chamado():
     }
     chamados.append(chamado)
 
-    print(f"\nChamado #{chamado['id']}aberto com sucesso!")
+    print(f"\nChamado #{chamado['id']} aberto com sucesso!")
     voltar_ao_menu()
 
 
@@ -68,18 +69,26 @@ def ver_lista_chamado():
 
 
 def finalizar_programa():
-    pass
+    os.system("cls")
+    print("Saindo do sistemas...")
 
 
 def opcao_invalida():
-    pass
+    print("opção inválida!\n")
+    voltar_ao_menu()
 
 
 def voltar_ao_menu():
-    input("\nPressione a tecla Enter para voltar ao menu...")
+    voltar_menu = input("\n Pressione 1 para voltar ao menu inicial: ")
+
+    if voltar_menu == "1":
+        main()
+    else:
+        opcao_invalida()
 
 
 def exibir_subtitulo(texto):
+
     os.system("cls")
     linha = "*" * (len(texto))
     print(linha)
@@ -89,11 +98,10 @@ def exibir_subtitulo(texto):
 
 
 def main():
-    while True:
-        os.system("cls")
-        titulo_inicial()
-        exibir_opções()
-        escolher_opção()
+    os.system("cls")
+    titulo_inicial()
+    exibir_opções()
+    escolher_opção()
 
 
 if __name__ == "__main__":
