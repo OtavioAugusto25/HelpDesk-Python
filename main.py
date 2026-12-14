@@ -38,6 +38,21 @@ def escolher_opção():
 
 def abrir_chamado():
     exibir_subtitulo("Abrir chamado")
+    titulo = input("Título do chamado: ")
+    descricao = input("Descrição do problema: ")
+    setor = input("Em qual setor da empresa se localiza esse problema?: ")
+
+    chamado = {
+        "id": len(chamados) + 1,
+        "titulo": titulo,
+        "descricao": descricao,
+        "setor": setor,
+        "status": "aberto",
+    }
+    chamados.append(chamado)
+
+    print(f"\nChamado #{chamado['id']}aberto com sucesso!")
+    voltar_ao_menu()
 
 
 def editar_chamado():
@@ -61,10 +76,7 @@ def opcao_invalida():
 
 
 def voltar_ao_menu():
-    try:
-        input("Pressione a tecla Enter para voltar ao menu...")
-    except Exception:
-        print("Pressione apenas a tecla enter!")
+    input("\nPressione a tecla Enter para voltar ao menu...")
 
 
 def exibir_subtitulo(texto):
