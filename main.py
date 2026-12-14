@@ -1,5 +1,7 @@
 import os
 
+chamados = []
+
 
 def titulo_inicial():
     print("Bem vindo(a) ao sistemas de chamados.\n")
@@ -35,7 +37,7 @@ def escolher_opção():
 
 
 def abrir_chamado():
-    pass
+    exibir_subtitulo("Abrir chamado")
 
 
 def editar_chamado():
@@ -58,11 +60,28 @@ def opcao_invalida():
     pass
 
 
-def main():
+def voltar_ao_menu():
+    try:
+        input("Pressione a tecla Enter para voltar ao menu...")
+    except Exception:
+        print("Pressione apenas a tecla enter!")
+
+
+def exibir_subtitulo(texto):
     os.system("cls")
-    titulo_inicial()
-    exibir_opções()
-    escolher_opção()
+    linha = "*" * (len(texto))
+    print(linha)
+    print(texto)
+    print(linha)
+    print()
+
+
+def main():
+    while True:
+        os.system("cls")
+        titulo_inicial()
+        exibir_opções()
+        escolher_opção()
 
 
 if __name__ == "__main__":
