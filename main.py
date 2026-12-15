@@ -40,13 +40,13 @@ def escolher_opção():
 def abrir_chamado():
     exibir_subtitulo("Abrir chamado")
     titulo = input("Título do chamado: ")
-    descricao = input("Descrição do problema: ")
-    setor = input("Em qual setor da empresa se localiza esse problema?: ")
+    descricao = input("\nDescrição do problema: ")
+    setor = input("\nEm qual setor da empresa se localiza esse problema?: ")
 
     chamado = {
         "id": len(chamados) + 1,
-        "titulo": titulo,
-        "descricao": descricao,
+        "título": titulo,
+        "descrição": descricao,
         "setor": setor,
         "status": "aberto",
     }
@@ -65,7 +65,33 @@ def acompanhar_status_chamado():
 
 
 def ver_lista_chamado():
-    pass
+    exibir_subtitulo("Lista de chamados")
+
+    if not chamados:
+        print("Nenhum chamado aberto ainda.")
+    else:
+        print("Lista dos chamados\n")
+        print(
+            "Caso o título e a descrição do chamado sejam muito longos, eles aparecerão cortados.\n"
+            "Para ver por completo, busque o chamado em 'Acompanhar status do chamado'.\n"
+        )
+        print(
+            f"{'ID'.ljust(6)} | {'Título'.ljust(40)} | {'Descrição'.ljust(40)} | {'Setor'.ljust(25)} | {'Status'.ljust(12)}\n"
+        )
+        for chamado in chamados:
+            titulo = chamado["título"]
+            if len(titulo) > 40:
+                titulo = titulo[:20] + "..."
+
+            descricao = chamado["descrição"]
+            if len(descricao) > 40:
+                descricao = descricao[:20] + "..."
+
+            print(
+                f"{('#' + str(chamado['id'])).ljust(6)} | {titulo.ljust(40)} | {descricao.ljust(40)} | {chamado['setor'].ljust(25)} | {chamado['status'].ljust(12)}"
+            )
+
+    voltar_ao_menu()
 
 
 def finalizar_programa():
