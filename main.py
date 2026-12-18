@@ -70,7 +70,7 @@ def abrir_chamado():
     exibir_subtitulo("Abrir chamado")
     titulo = input("Título do chamado: ")
     descricao = input("\nDescrição do problema: ")
-    setor = input("\nEm qual setor da empresa se localiza esse problema?: ")
+    setor = input("\nEm qual setor da empresa se localiza esse problema? ")
 
     chamado = {
         "id": len(chamados) + 1,
@@ -91,13 +91,32 @@ def editar_chamado():
 
 def acompanhar_status_chamado():
     exibir_subtitulo("Acompanhe o status do seu chamado")
-    id_busca_chamado = int(input("\nQual o ID do seu chamado? "))
-    print(f"Você digitou {id_busca_chamado}")
+    id_busca_chamado = int(
+        input("\nDigite o ID seu Chamado ou digite 0 para voltar ao menu: ")
+    )
+    print(f"Você digitou {id_busca_chamado}\n")
+
+    if id_busca_chamado == 0:
+        main()
+        return
+
     chamado_encontrado = False
 
     for chamado in chamados:
-        if id_busca_chamado == chamado[0]:
-            print(f"{chamado['id']}")
+        if id_busca_chamado == chamado["id"]:
+            print(
+                f"Problema: {chamado['título']} | Descrição: {chamado['descrição']}\nSetor: {chamado['setor']} | Status do chamado: {chamado['status']}"
+            )
+            chamado_encontrado = True
+
+    if not chamado_encontrado:
+        print(
+            "\nNenhum chamado aberto com esse ID! tente novamente ou restorne ao menu inicial."
+        )
+        tentar_novamente = input("\nPressione 0 para tentar novamente: ")
+        if tentar_novamente == "0":
+            acompanhar_status_chamado()
+            return
 
     voltar_ao_menu()
 
@@ -143,7 +162,7 @@ def opcao_invalida():
 
 
 def voltar_ao_menu():
-    voltar_menu = input("\n Pressione 1 para voltar ao menu inicial: ")
+    voltar_menu = input("\nPressione 1 para voltar ao menu inicial: ")
 
     if voltar_menu == "1":
         main()
