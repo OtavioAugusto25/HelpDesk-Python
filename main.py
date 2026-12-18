@@ -1,6 +1,35 @@
 import os
 
-chamados = []
+chamados = [
+    {
+        "id": 1,
+        "título": "Impressora não liga",
+        "descrição": "A impressora do segundo andar parou de ligar depois da queda de energia de ontem à tarde.",
+        "setor": "Financeiro",
+        "status": "aberto",
+    },
+    {
+        "id": 2,
+        "título": "Sem acesso ao e-mail corporativo",
+        "descrição": "Aparece erro de senha incorreta, mas a senha não foi alterada.",
+        "setor": "RH",
+        "status": "em andamento",
+    },
+    {
+        "id": 3,
+        "título": "Mouse com defeito",
+        "descrição": "Clique falhando.",
+        "setor": "TI",
+        "status": "fechado",
+    },
+    {
+        "id": 4,
+        "título": "Computador reiniciando sozinho",
+        "descrição": "Desde segunda-feira o computador da recepção reinicia sem aviso, às vezes duas ou três vezes por hora.",
+        "setor": "Recepção",
+        "status": "aberto",
+    },
+]
 
 
 def titulo_inicial():
@@ -61,7 +90,16 @@ def editar_chamado():
 
 
 def acompanhar_status_chamado():
-    pass
+    exibir_subtitulo("Acompanhe o status do seu chamado")
+    id_busca_chamado = int(input("\nQual o ID do seu chamado? "))
+    print(f"Você digitou {id_busca_chamado}")
+    chamado_encontrado = False
+
+    for chamado in chamados:
+        if id_busca_chamado == chamado[0]:
+            print(f"{chamado['id']}")
+
+    voltar_ao_menu()
 
 
 def ver_lista_chamado():
