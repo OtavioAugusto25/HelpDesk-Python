@@ -86,7 +86,13 @@ def abrir_chamado():
 
 
 def editar_chamado():
-    pass
+    exibir_subtitulo("Edite seu chamado")
+    id_chamado = int(input("Qual o ID do seu chamado? "))
+
+    for chamado in chamados:
+        if id_chamado == chamado["id"]:
+            id_chamado = True
+            print(f"O chamado {chamado['id']} está atualmete {chamado['status']}")
 
 
 def acompanhar_status_chamado():
