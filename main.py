@@ -89,10 +89,32 @@ def editar_chamado():
     exibir_subtitulo("Edite seu chamado")
     id_chamado = int(input("Qual o ID do seu chamado? "))
 
+    chamado_localizado = False
+
     for chamado in chamados:
         if id_chamado == chamado["id"]:
-            id_chamado = True
-            print(f"O chamado {chamado['id']} está atualmete {chamado['status']}")
+            chamado_localizado = True
+            if chamado["status"] == "aberto":
+                print(
+                    f"Aqui está seu chamado!\nID: {chamado['id']} | Título: {chamado['título']} | Descrição: {chamado['descrição']} | Setor: {chamado['setor']} | Status: {chamado['status']}"
+                )
+
+            else:
+                print(
+                    f"O chamado com o ID {chamado['id']} está {chamado['status']} e não é possivel editá-lo"
+                )
+    if not chamado_localizado:
+        print("Nenhum chamado econtrado com esse ID.")
+        tentar_novamente = input(
+            "\nPressione 0 para tentar novamente ou 1 para voltar ao menu: "
+        )
+        if tentar_novamente == "0":
+            acompanhar_status_chamado()
+            return
+        elif tentar_novamente == "1":
+            main()
+
+    voltar_ao_menu()
 
 
 def acompanhar_status_chamado():
@@ -117,12 +139,16 @@ def acompanhar_status_chamado():
 
     if not chamado_encontrado:
         print(
-            "\nNenhum chamado aberto com esse ID! tente novamente ou restorne ao menu inicial."
+            "\nNenhum chamado aberto com esse ID! tente novamente ou retorne ao menu."
         )
-        tentar_novamente = input("\nPressione 0 para tentar novamente: ")
+        tentar_novamente = input(
+            "\nPressione 0 para tentar novamente ou 1 para voltar para o menu: "
+        )
         if tentar_novamente == "0":
             acompanhar_status_chamado()
             return
+        elif tentar_novamente == "1":
+            main()
 
     voltar_ao_menu()
 
