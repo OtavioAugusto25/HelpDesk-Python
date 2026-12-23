@@ -98,7 +98,13 @@ def editar_chamado():
                 print(
                     f"Aqui está seu chamado!\nID: {chamado['id']} | Título: {chamado['título']} | Descrição: {chamado['descrição']} | Setor: {chamado['setor']} | Status: {chamado['status']}"
                 )
+                print("\n O que você gostaria de editar no seu chamado? ")
+                print("1. Título\n")
+                print("2. Descrição\n")
+                print("3. Setor\n")
+                print("0. Cancelar\n")
 
+                opçao_editar = int(input("Escolha uma das opções acima: "))
             else:
                 print(
                     f"O chamado com o ID {chamado['id']} está {chamado['status']} e não é possivel editá-lo"
