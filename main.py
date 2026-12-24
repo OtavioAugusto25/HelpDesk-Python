@@ -1,5 +1,6 @@
 import os
 
+# Os chamados que estão aqui são para teste e não deve ficar na versão finalizada do projeto
 chamados = [
     {
         "id": 1,
@@ -121,6 +122,18 @@ def editar_chamado():
             main()
 
     voltar_ao_menu()
+
+
+def editar_titulo_chamado_usuario():
+    pass
+
+
+def editar_descricao_chamado_usuario():
+    pass
+
+
+def editar_setor_chamado_usuario():
+    pass
 
 
 def acompanhar_status_chamado():
