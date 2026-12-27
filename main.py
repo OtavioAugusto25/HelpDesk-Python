@@ -105,7 +105,10 @@ def editar_chamado():
                 print("3. Setor\n")
                 print("0. Cancelar\n")
 
-                opçao_editar = int(input("Escolha uma das opções acima: "))
+                opcao_edicao = int(input("Escolha uma das opções acima: "))
+
+                if opcao_edicao == 1:
+                    editar_titulo_chamado_usuario(chamado)
             else:
                 print(
                     f"O chamado com o ID {chamado['id']} está {chamado['status']} e não é possivel editá-lo"
@@ -124,8 +127,17 @@ def editar_chamado():
     voltar_ao_menu()
 
 
-def editar_titulo_chamado_usuario():
-    pass
+def editar_titulo_chamado_usuario(chamado):
+    exibir_subtitulo("O que você gostaria de editar no título do seu chamado")
+    print(f"\nesse é o título do seu chamado atualmente: {chamado['título']}")
+    novo_titulo = input("\nQual o novo título do seu chamado? ").strip()
+
+    if not novo_titulo:
+        print("\nNenhum título foi digitado. O título não foi alterado.")
+        return
+
+    chamado["título"] = novo_titulo
+    print(f"\n Título alterado com sucesso para {chamado['título']}")
 
 
 def editar_descricao_chamado_usuario():
