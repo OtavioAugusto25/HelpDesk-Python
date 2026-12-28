@@ -129,7 +129,9 @@ def editar_chamado():
 
 def editar_titulo_chamado_usuario(chamado):
     exibir_subtitulo("O que você gostaria de editar no título do seu chamado")
+
     print(f"\nesse é o título do seu chamado atualmente: {chamado['título']}")
+
     novo_titulo = input("\nQual o novo título do seu chamado? ").strip()
 
     if not novo_titulo:
