@@ -99,7 +99,7 @@ def editar_chamado():
                 print(
                     f"Aqui está seu chamado!\nID: {chamado['id']} | Título: {chamado['título']} | Descrição: {chamado['descrição']} | Setor: {chamado['setor']} | Status: {chamado['status']}"
                 )
-                print("\n O que você gostaria de editar no seu chamado? ")
+                print("\nO que você gostaria de editar no seu chamado?\n")
                 print("1. Título\n")
                 print("2. Descrição\n")
                 print("3. Setor\n")
@@ -109,6 +109,10 @@ def editar_chamado():
 
                 if opcao_edicao == 1:
                     editar_titulo_chamado_usuario(chamado)
+                elif opcao_edicao == 2:
+                    editar_descricao_chamado_usuario(chamado)
+                elif opcao_edicao == 3:
+                    editar_setor_chamado_usuario(chamado)
             else:
                 print(
                     f"O chamado com o ID {chamado['id']} está {chamado['status']} e não é possivel editá-lo"
@@ -142,12 +146,34 @@ def editar_titulo_chamado_usuario(chamado):
     print(f"\n Título alterado com sucesso para {chamado['título']}")
 
 
-def editar_descricao_chamado_usuario():
-    pass
+def editar_descricao_chamado_usuario(chamado):
+    exibir_subtitulo("O que você gostaria de alterar na sua descrição")
+
+    print(f"\nesse é a descrição atual do seu chamado: {chamado['descrição']}")
+
+    nova_descricao = input("escreva sua nova descrição: ")
+
+    if not nova_descricao:
+        print("Nenhuma descrição foi digitada. Sua descrição não foi alterada.")
+        return
+
+    chamado["descrição"] = nova_descricao
+    print(f"\nDescrição alterada com sucesso para {chamado['descrição']}")
 
 
-def editar_setor_chamado_usuario():
-    pass
+def editar_setor_chamado_usuario(chamado):
+    exibir_subtitulo("Edite o setor do seu chamado")
+
+    print(f"\nO setor atual do seu chamado é {chamado['setor']}")
+
+    novo_setor = input("\nDigite o seu novo setor: ")
+
+    if not novo_setor:
+        print("Nenhum setor foi digitado. O setor do seu chamado não foi alterado.")
+        return
+
+    chamado["setor"] = novo_setor
+    print("\nSetor alteradoo com sucesso.")
 
 
 def acompanhar_status_chamado():
