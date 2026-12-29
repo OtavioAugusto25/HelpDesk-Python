@@ -41,7 +41,7 @@ def exibir_opções():
     print("1. Abrir chamado")
     print("2. Editar chamado")
     print("3. Acompanhar status do chamado")
-    print("4. Ver minha lista de chamados")
+    print("4. Ver lista de chamados")
     print("5. Sair\n")
 
 
@@ -113,6 +113,8 @@ def editar_chamado():
                     editar_descricao_chamado_usuario(chamado)
                 elif opcao_edicao == 3:
                     editar_setor_chamado_usuario(chamado)
+                elif opcao_edicao == 0:
+                    main()
             else:
                 print(
                     f"O chamado com o ID {chamado['id']} está {chamado['status']} e não é possivel editá-lo"
@@ -143,7 +145,7 @@ def editar_titulo_chamado_usuario(chamado):
         return
 
     chamado["título"] = novo_titulo
-    print(f"\n Título alterado com sucesso para {chamado['título']}")
+    print(f"\n Título alterado com sucesso para: {chamado['título']}")
 
 
 def editar_descricao_chamado_usuario(chamado):
@@ -158,7 +160,7 @@ def editar_descricao_chamado_usuario(chamado):
         return
 
     chamado["descrição"] = nova_descricao
-    print(f"\nDescrição alterada com sucesso para {chamado['descrição']}")
+    print(f"\nDescrição alterada com sucesso para: {chamado['descrição']}")
 
 
 def editar_setor_chamado_usuario(chamado):
@@ -173,7 +175,7 @@ def editar_setor_chamado_usuario(chamado):
         return
 
     chamado["setor"] = novo_setor
-    print("\nSetor alteradoo com sucesso.")
+    print(f"\nSetor alterado com sucesso para: {chamado['setor']}")
 
 
 def acompanhar_status_chamado():
