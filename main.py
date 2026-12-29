@@ -42,7 +42,8 @@ def exibir_opções():
     print("2. Editar chamado")
     print("3. Acompanhar status do chamado")
     print("4. Ver lista de chamados")
-    print("5. Sair\n")
+    print("5. Apagar chamado")
+    print("6. Sair\n")
 
 
 def escolher_opção():
@@ -59,6 +60,8 @@ def escolher_opção():
         elif opcao_escolhida == 4:
             ver_lista_chamado()
         elif opcao_escolhida == 5:
+            apagar_chamado_usuario()
+        elif opcao_escolhida == 6:
             finalizar_programa()
         else:
             opcao_invalida()
@@ -130,6 +133,12 @@ def editar_chamado():
         elif tentar_novamente == "1":
             main()
 
+    voltar_ao_menu()
+
+
+def apagar_chamado_usuario():
+    exibir_subtitulo("Apagar chamado aberto")
+    print("Essa função do projeto ainda está em desenvolvimento.\n")
     voltar_ao_menu()
 
 
